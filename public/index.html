@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>TBS Photoshoot Batch 2 | Availability calendar</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="results-link" href="?view=calendar">View group calendar <span aria-hidden="true">&rarr;</span></a>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span class="sparkle" aria-hidden="true">&#10035;</span> HELLOOOO NAMAN SA INYO!</div>
+      <h1 id="page-title">TBS Photoshoot Batch 2</h1>
+      <p id="page-description" hidden></p>
+    </section>
+
+    <div class="layout">
+      <section class="calendar-card" aria-labelledby="calendar-title">
+        <div class="card-heading">
+          <div>
+            <p class="overline" id="calendar-label">YOUR AVAILABILITY</p>
+            <h2 id="calendar-title">Pick your days</h2>
+          </div>
+          <div class="calendar-icon" aria-hidden="true">&#9638;</div>
+        </div>
+        <p class="card-copy" id="calendar-help">Select one or more dates, then apply their available times. Repeat for dates with different times.</p>
+        <nav class="months" aria-label="Choose month">
+          <button type="button" class="month-tab" data-month="0">Nov <span>2026</span></button>
+          <button type="button" class="month-tab" data-month="1">Dec <span>2026</span></button>
+          <button type="button" class="month-tab" data-month="2">Jan <span>2027</span></button>
+        </nav>
+        <div class="calendar-heading">
+          <h3 id="month-heading"></h3>
+          <span id="month-summary"></span>
+        </div>
+        <div class="weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+        <div class="calendar-footer"><span class="legend-dot"></span><span id="legend-text">Dates with times applied</span><span class="legend-outline" id="selection-legend"></span><span id="selection-legend-text">Selected dates</span></div>
+        <div class="slot-legend" aria-label="Time slot abbreviations"><span><strong>AM</strong> Morning</span><span><strong>PM</strong> Afternoon</span><span><strong>EV</strong> Evening</span><span><strong>ALL</strong> Whole day</span></div>
+      </section>
+
+      <aside class="side-column">
+        <section class="detail-card" aria-labelledby="detail-title">
+          <p class="overline" id="detail-label">MAKE IT A DATE</p>
+          <h2 id="detail-title">Your details</h2>
+          <div id="entry-panel">
+            <label for="name">Your name</label>
+            <input id="name" name="name" maxlength="100" placeholder="e.g. Earl John Dangalan" autocomplete="name">
+            <div class="divider"></div>
+            <div id="slot-panel">
+              <p class="selected-date" id="selected-date">Choose your dates</p>
+              <p class="muted" id="slot-help">Select one or more days on the calendar.</p>
+              <p class="selection-preview" id="selection-preview"></p>
+              <div id="slot-buttons" class="slot-buttons" hidden>
+                <button type="button" data-slot="morning"><span aria-hidden="true">&#9788;</span> Morning</button>
+                <button type="button" data-slot="afternoon"><span aria-hidden="true">&#9728;</span> Afternoon</button>
+                <button type="button" data-slot="evening"><span aria-hidden="true">&#9790;</span> Evening</button>
+                <button type="button" data-slot="whole-day"><span aria-hidden="true">&#10022;</span> Whole day</button>
+              </div>
+              <div id="batch-actions" hidden>
+                <button type="button" class="secondary" id="apply-slots">Apply times to selected dates</button>
+                <button type="button" class="text-action" id="remove-slots">Remove times from selected dates</button>
+                <button type="button" class="text-action" id="clear-selection">Clear date selection</button>
+              </div>
+            </div>
+            <div class="selection-summary"><span>Dates with times</span><strong id="selected-count">0 days</strong></div>
+            <button type="button" class="primary" id="submit">Send availability <span aria-hidden="true">&rarr;</span></button>
+            <p class="privacy">Names and availability are visible to anyone with the group calendar link.</p>
+          </div>
+          <div id="results-panel" hidden>
+            <p class="selected-date" id="results-date">Choose a date</p>
+            <p class="muted" id="results-hint">Select a day to see who's available.</p>
+            <div id="results-list"></div>
+          </div>
+          <p class="message" id="message" role="status" aria-live="polite"></p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
